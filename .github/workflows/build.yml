@@ -41,12 +41,13 @@ jobs:
           fi
           PROJECT_DIR=$(dirname "$WRAPPER")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          chmod +x "$WRAPPER"
-
+          chmod +x "$WRAPPER
+      - 
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
-          ./gradlew assembleDebug --stacktrace
+          gradle assembleDebug --stacktrace
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
